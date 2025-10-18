@@ -134,6 +134,33 @@ export default function HeartCatchingGame({ onWin, onBack }: HeartCatchingGamePr
     setGameRunning(true);
   };
 
+  // Mobile controls - movement functions
+  const movePlayer = useCallback((direction: 'left' | 'right' | 'up' | 'down') => {
+    if (!gameRunning) return;
+
+    setPlayer(prev => {
+      let newX = prev.x;
+      let newY = prev.y;
+
+      switch (direction) {
+        case 'left':
+          newX = Math.max(0, prev.x - 5);
+          break;
+        case 'right':
+          newX = Math.min(GAME_WIDTH - PLAYER_SIZE, prev.x + 5);
+          break;
+        case 'up':
+          newY = Math.max(0, prev.y - 5);
+          break;
+        case 'down':
+          newY = Math.min(GAME_HEIGHT - PLAYER_SIZE, prev.y + 5);
+          break;
+      }
+
+      return { x: newX, y: newY };
+    });
+  }, [gameRunning]);
+
   return (
     <div className="min-h-screen p-4 relative overflow-hidden">
       {/* Retro UI Header */}
@@ -161,6 +188,41 @@ export default function HeartCatchingGame({ onWin, onBack }: HeartCatchingGamePr
       <div className="relative w-full max-w-4xl mx-auto retro-screen animate-screen-flicker" 
            style={{ height: '70vh', minHeight: '400px' }}>
         
+        {/* Mobile Controls - Left and Right arrows inside game screen */}
+        <div className="absolute inset-y-0 left-4 flex items-center md:hidden z-20">
+          <button
+            onTouchStart={() => movePlayer('left')}
+            onMouseDown={() => movePlayer('left')}
+            className="retro-button-secondary p-3 opacity-30 hover:opacity-60 active:opacity-80 transition-opacity"
+            style={{ minWidth: '50px', minHeight: '50px' }}
+          >
+            <Image 
+              src="/left-arrow-pixel-art.svg"
+              alt="Left"
+              width={24}
+              height={24}
+              style={{ imageRendering: 'pixelated' }}
+            />
+          </button>
+        </div>
+        
+        <div className="absolute inset-y-0 right-4 flex items-center md:hidden z-20">
+          <button
+            onTouchStart={() => movePlayer('right')}
+            onMouseDown={() => movePlayer('right')}
+            className="retro-button-secondary p-3 opacity-30 hover:opacity-60 active:opacity-80 transition-opacity"
+            style={{ minWidth: '50px', minHeight: '50px' }}
+          >
+            <Image 
+              src="/right-arrow-pixel-art.svg"
+              alt="Right"
+              width={24}
+              height={24}
+              style={{ imageRendering: 'pixelated' }}
+            />
+          </button>
+        </div>
+
         {/* Player Character */}
         <div 
           className="absolute transition-all duration-100 ease-out pixel-character"

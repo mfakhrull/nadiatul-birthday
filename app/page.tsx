@@ -4,9 +4,10 @@ import { useState } from 'react';
 import Image from 'next/image';
 import BirthdayInvitation from './components/BirthdayInvitation';
 import HeartCatchingGame from './components/HeartCatchingGame';
+import SpecialVideoMessage from './components/SpecialVideoMessage';
 
 export default function Home() {
-  const [currentView, setCurrentView] = useState<'invitation' | 'game' | 'success'>('invitation');
+  const [currentView, setCurrentView] = useState<'invitation' | 'game' | 'success' | 'video'>('invitation');
 
   return (
     <div className="min-h-screen p-4">
@@ -117,7 +118,7 @@ export default function Home() {
                 <div className="retro-small">or</div>
                 <button 
                   className="retro-button flex items-center gap-2"
-                  onClick={() => alert('YES! 🎉 Best birthday ever incoming! 💕✨')}
+                  onClick={() => setCurrentView('video')}
                 >
                   <Image src="/check-sign-pixel-art.svg" alt="Check" width={24} height={24} style={{ imageRendering: 'pixelated' }} />
                   YES, LET&apos;S GO!
@@ -154,6 +155,11 @@ export default function Home() {
             />
           </div>
         </div>
+      )}
+      {currentView === 'video' && (
+        <SpecialVideoMessage 
+          onBack={() => setCurrentView('success')}
+        />
       )}
     </div>
   );
